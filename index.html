@@ -1,1 +1,461 @@
-Hello World
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="AdGlance is a private, on-device AdMob revenue dashboard for iPhone, with Home Screen widgets and a daily evening summary."
+    />
+    <meta name="theme-color" content="#fffefd" />
+    <title>AdGlance | Your AdMob revenue at a glance</title>
+    <link rel="icon" type="image/png" href="assets/icon.png" />
+    <link rel="stylesheet" href="assets/legal.css" />
+    <style>
+      .hero {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        align-items: center;
+        gap: 48px;
+        padding-block: 72px 56px;
+      }
+      .eyebrow {
+        display: inline-block;
+        margin-bottom: 18px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: #eff6ff;
+        color: #208aef;
+        font-size: 13px;
+        font-weight: 500;
+      }
+      .hero h1 {
+        margin: 0 0 18px;
+        font-size: clamp(36px, 6vw, 56px);
+        font-weight: 700;
+        letter-spacing: -1.6px;
+        line-height: 1.08;
+      }
+      .hero h1 span {
+        color: #208aef;
+      }
+      .lead {
+        margin: 0 0 28px;
+        color: #475467;
+        font-size: 18px;
+        line-height: 1.65;
+      }
+      .cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 14px 22px;
+        border-radius: 999px;
+        background: #0f172a;
+        color: #fff;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .cta-note {
+        display: block;
+        margin-top: 12px;
+        color: #667085;
+        font-size: 13px;
+      }
+
+      /* Phone mock: replace .phone-screen contents with a screenshot <img> later */
+      .phone {
+        justify-self: center;
+        width: min(100%, 300px);
+        aspect-ratio: 393 / 852;
+        padding: 12px;
+        border-radius: 48px;
+        background: #0f172a;
+        box-shadow: 0 30px 80px rgb(15 23 42 / 18%);
+      }
+      .phone-screen {
+        display: flex;
+        height: 100%;
+        flex-direction: column;
+        gap: 12px;
+        padding: 44px 16px 16px;
+        overflow: hidden;
+        border-radius: 38px;
+        background: #fffefd;
+        font-variant-numeric: tabular-nums;
+      }
+      .phone-screen img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .mock-title {
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+      }
+      .mock-pills {
+        display: flex;
+        gap: 6px;
+        font-size: 10px;
+        font-weight: 500;
+        color: #475467;
+      }
+      .mock-pills span {
+        padding: 5px 9px;
+        border-radius: 999px;
+        background: #f6f7f9;
+        white-space: nowrap;
+      }
+      .mock-pills .on {
+        background: #0f172a;
+        color: #fff;
+      }
+      .mock-card {
+        padding: 14px;
+        border: 1px solid #e4e7ec;
+        border-radius: 16px;
+        background: #f6f7f9;
+      }
+      .mock-label {
+        color: #667085;
+        font-size: 11px;
+      }
+      .mock-value {
+        margin: 2px 0 6px;
+        font-size: 30px;
+        font-weight: 700;
+        letter-spacing: -0.8px;
+      }
+      .delta {
+        display: inline-block;
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: #dcfce7;
+        color: #16a34a;
+        font-family: ui-monospace, "SF Mono", monospace;
+        font-size: 10px;
+      }
+      .mock-card svg {
+        display: block;
+        width: 100%;
+        margin-top: 10px;
+      }
+      .mock-row {
+        display: flex;
+        justify-content: space-between;
+        padding-block: 6px;
+        font-size: 12px;
+        border-bottom: 1px solid #e4e7ec;
+      }
+      .mock-row:last-child {
+        border: 0;
+      }
+
+      .section {
+        padding-block: 56px;
+        border-top: 1px solid #e4e7ec;
+      }
+      .section h2 {
+        margin: 0 0 12px;
+        font-size: clamp(26px, 4vw, 34px);
+        font-weight: 700;
+        letter-spacing: -0.8px;
+      }
+      .section > p {
+        max-width: 620px;
+        margin: 0 0 32px;
+        color: #475467;
+        font-size: 16px;
+        line-height: 1.7;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 16px;
+      }
+      .card {
+        padding: 24px;
+        border: 1px solid #e4e7ec;
+        border-radius: 20px;
+        background: #fff;
+      }
+      .card .icon {
+        display: grid;
+        width: 40px;
+        height: 40px;
+        place-items: center;
+        margin-bottom: 16px;
+        border-radius: 12px;
+        background: #eff6ff;
+        color: #208aef;
+      }
+      .card .icon svg {
+        width: 20px;
+        height: 20px;
+      }
+      .card:nth-child(3n + 2) .icon {
+        background: #fef6e4;
+        color: #d4900f;
+      }
+      .card:nth-child(3n) .icon {
+        background: #fff0ef;
+        color: #ff5a4f;
+      }
+      .card h3 {
+        margin: 0 0 8px;
+        font-size: 17px;
+        font-weight: 600;
+      }
+      .card p {
+        margin: 0;
+        color: #475467;
+        font-size: 14px;
+        line-height: 1.65;
+      }
+      .privacy {
+        padding: clamp(24px, 5vw, 48px);
+        border-radius: 24px;
+        background: #0f172a;
+        color: #fff;
+      }
+      .privacy h2 {
+        color: #fff;
+      }
+      .privacy > p {
+        color: #cbd5e1;
+      }
+      .privacy ul {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 12px 24px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .privacy li {
+        padding-left: 26px;
+        color: #e2e8f0;
+        font-size: 14px;
+        line-height: 1.6;
+        background: no-repeat 0 3px / 16px
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3 3 7-7' fill='none' stroke='%2316a34a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      }
+      .steps {
+        counter-reset: step;
+      }
+      .steps .card {
+        counter-increment: step;
+      }
+      .steps .card::before {
+        content: counter(step);
+        display: grid;
+        width: 32px;
+        height: 32px;
+        place-items: center;
+        margin-bottom: 14px;
+        border-radius: 999px;
+        background: #208aef;
+        color: #fff;
+        font-weight: 600;
+      }
+      .site-footer {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+        padding-block: 32px;
+        border-top: 1px solid #e4e7ec;
+        color: #667085;
+        font-size: 13px;
+      }
+      .site-footer a {
+        color: #475467;
+        text-decoration: none;
+      }
+      .site-footer nav {
+        display: flex;
+        gap: 16px;
+      }
+
+      @media (max-width: 760px) {
+        .hero {
+          grid-template-columns: 1fr;
+          padding-block: 40px;
+          text-align: center;
+        }
+        .lead {
+          font-size: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="legal-page">
+      <header class="legal-header">
+        <a class="legal-brand" href="./" aria-label="AdGlance home">
+          <img src="assets/icon.png" alt="" />
+          <span>AdGlance</span>
+        </a>
+        <nav class="legal-nav" aria-label="Site">
+          <a href="#features">Features</a>
+          <a href="privacy-policy">Privacy Policy</a>
+          <a href="terms-and-conditions">Terms</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div>
+            <span class="eyebrow">For iPhone · iOS 18+</span>
+            <h1>Your AdMob revenue, <span>at a glance.</span></h1>
+            <p class="lead">
+              AdGlance is a clean, fast dashboard for Google AdMob publishers.
+              See today's earnings, eCPM and impressions, compare against last
+              week, and drill into every app, ad unit and country, right from
+              your iPhone, Home Screen and Lock Screen.
+            </p>
+            <a class="cta" href="#" aria-disabled="true"> Coming soon to the App Store</a>
+            <span class="cta-note">Free to try with a built-in demo account. No AdMob account needed.</span>
+          </div>
+
+          <div class="phone" aria-hidden="true">
+            <div class="phone-screen">
+              <div class="mock-title">Dashboard</div>
+              <div class="mock-pills">
+                <span class="on">Today</span><span>Yesterday</span><span>Last 7 days</span>
+              </div>
+              <div class="mock-card">
+                <div class="mock-label">Estimated earnings</div>
+                <div class="mock-value">$142.86</div>
+                <span class="delta">▲ +$22.20 · +18.4%</span>
+                <svg viewBox="0 0 200 60" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="g" x1="0" x2="0" y1="0" y2="1">
+                      <stop offset="0" stop-color="#208aef" stop-opacity=".25" />
+                      <stop offset="1" stop-color="#208aef" stop-opacity="0" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M0 48 C25 40 35 44 55 34 S90 38 110 24 S150 30 170 14 S195 10 200 8 V60 H0Z" fill="url(#g)" />
+                  <path d="M0 48 C25 40 35 44 55 34 S90 38 110 24 S150 30 170 14 S195 10 200 8" fill="none" stroke="#208aef" stroke-width="2" />
+                </svg>
+              </div>
+              <div class="mock-card">
+                <div class="mock-row"><span>eCPM</span><b>$4.92</b></div>
+                <div class="mock-row"><span>Impressions</span><b>29,041</b></div>
+                <div class="mock-row"><span>Match rate</span><b>96.3%</b></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="features">
+          <h2>Everything you check every morning, in one place</h2>
+          <p>
+            Built for indie developers and studios who want their numbers fast
+            and readable, without opening a desktop browser.
+          </p>
+          <div class="grid">
+            <article class="card">
+              <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
+              <h3>Adaptive dashboard</h3>
+              <p>
+                Switch between Today, Yesterday, Last 7 and 30 days, This month
+                and Last month. Single days show a detailed KPI list; longer
+                periods become an interactive chart you can scrub with haptic
+                feedback.
+              </p>
+            </article>
+            <article class="card">
+              <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10M7 7l-3 7h6zM17 7l-3 7h6zM12 4v16M8 20h8"/></svg></div>
+              <h3>Meaningful comparisons</h3>
+              <p>
+                Every day is compared with the same day last week, in both
+                amount and percentage, so weekday patterns never fool you.
+              </p>
+            </article>
+            <article class="card">
+              <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+              <h3>Apps, ad units &amp; countries</h3>
+              <p>
+                Breakdown cards with App Store icons, ad format badges and
+                country flags. Sort by earnings, impressions, eCPM and more.
+              </p>
+            </article>
+            <article class="card">
+              <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg></div>
+              <h3>App drill-down</h3>
+              <p>
+                Tap any app to see its own trend chart, ad units and top
+                countries, plus a copyable App ID.
+              </p>
+            </article>
+            <article class="card">
+              <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div>
+              <h3>Home &amp; Lock Screen widgets</h3>
+              <p>
+                Small and medium widgets (with a 7-day bar chart) and a Lock
+                Screen widget, refreshed in the background.
+              </p>
+            </article>
+            <article class="card">
+              <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></div>
+              <h3>Evening summary</h3>
+              <p>
+                An optional daily notification between 9 and 10 PM with today's
+                earnings, week-over-week change, eCPM and month-to-date total.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="privacy">
+          <div class="privacy">
+            <h2>Private by design</h2>
+            <p>
+              AdGlance talks directly to the official Google AdMob API from your
+              iPhone. There is no AdGlance server in the middle, so your
+              revenue data never leaves your device.
+            </p>
+            <ul>
+              <li>Read-only Google sign-in. AdGlance can never change your AdMob account.</li>
+              <li>Tokens stored in the iOS Keychain; reports cached locally only.</li>
+              <li>Privacy mask hides amounts with one tap, for screen sharing or public places.</li>
+              <li>App switcher blur keeps your numbers hidden when the app is in the background.</li>
+              <li>Sign out anytime to revoke access and erase all cached data.</li>
+              <li>Display in USD, EUR, TRY or GBP, with light and dark appearance.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Up and running in a minute</h2>
+          <p>No setup, no spreadsheets, no web dashboards.</p>
+          <div class="grid steps">
+            <article class="card">
+              <h3>Sign in with Google</h3>
+              <p>Use the Google account linked to your AdMob publisher account.</p>
+            </article>
+            <article class="card">
+              <h3>See your numbers</h3>
+              <p>Your dashboard loads instantly with all periods, apps and countries.</p>
+            </article>
+            <article class="card">
+              <h3>Add a widget</h3>
+              <p>Keep today's revenue on your Home Screen and Lock Screen.</p>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <span>© 2026 AdGlance. Not affiliated with or endorsed by Google. AdMob is a trademark of Google LLC.</span>
+        <nav aria-label="Legal">
+          <a href="privacy-policy">Privacy Policy</a>
+          <a href="terms-and-conditions">Terms</a>
+          <a href="mailto:sevinc.aeren@gmail.com">Contact</a>
+        </nav>
+      </footer>
+    </div>
+  </body>
+</html>
