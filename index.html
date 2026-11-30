@@ -64,93 +64,114 @@
         font-size: 13px;
       }
 
-      /* Phone mock: replace .phone-screen contents with a screenshot <img> later */
       .phone {
-        justify-self: center;
-        width: min(100%, 300px);
-        aspect-ratio: 393 / 852;
-        padding: 12px;
-        border-radius: 48px;
+        width: min(100%, 280px);
+        padding: 9px;
+        border-radius: 46px;
         background: #0f172a;
-        box-shadow: 0 30px 80px rgb(15 23 42 / 18%);
+        box-shadow:
+          0 0 0 1px #334155 inset,
+          0 30px 70px rgb(15 23 42 / 20%);
       }
-      .phone-screen {
-        display: flex;
-        height: 100%;
-        flex-direction: column;
-        gap: 12px;
-        padding: 44px 16px 16px;
-        overflow: hidden;
-        border-radius: 38px;
-        background: #fffefd;
-        font-variant-numeric: tabular-nums;
-      }
-      .phone-screen img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-      .mock-title {
-        font-size: 22px;
-        font-weight: 700;
-        letter-spacing: -0.5px;
-      }
-      .mock-pills {
-        display: flex;
-        gap: 6px;
-        font-size: 10px;
-        font-weight: 500;
-        color: #475467;
-      }
-      .mock-pills span {
-        padding: 5px 9px;
-        border-radius: 999px;
-        background: #f6f7f9;
-        white-space: nowrap;
-      }
-      .mock-pills .on {
-        background: #0f172a;
-        color: #fff;
-      }
-      .mock-card {
-        padding: 14px;
-        border: 1px solid #e4e7ec;
-        border-radius: 16px;
-        background: #f6f7f9;
-      }
-      .mock-label {
-        color: #667085;
-        font-size: 11px;
-      }
-      .mock-value {
-        margin: 2px 0 6px;
-        font-size: 30px;
-        font-weight: 700;
-        letter-spacing: -0.8px;
-      }
-      .delta {
-        display: inline-block;
-        padding: 3px 8px;
-        border-radius: 999px;
-        background: #dcfce7;
-        color: #16a34a;
-        font-family: ui-monospace, "SF Mono", monospace;
-        font-size: 10px;
-      }
-      .mock-card svg {
+      .phone img {
         display: block;
         width: 100%;
-        margin-top: 10px;
+        height: auto;
+        aspect-ratio: 1179 / 2556;
+        border-radius: 38px;
+        background: #f6f7f9;
       }
-      .mock-row {
+      .hero-phones {
+        position: relative;
         display: flex;
-        justify-content: space-between;
-        padding-block: 6px;
-        font-size: 12px;
-        border-bottom: 1px solid #e4e7ec;
+        justify-content: center;
+        padding-block: 8px 24px;
       }
-      .mock-row:last-child {
-        border: 0;
+      .hero-phones .phone:first-child {
+        position: relative;
+        z-index: 1;
+      }
+      .hero-phones .phone.back {
+        position: absolute;
+        top: 48px;
+        left: 50%;
+        width: min(80%, 240px);
+        transform: translateX(-8%) rotate(7deg);
+        opacity: 0.95;
+      }
+      .hero-phones .phone:first-child {
+        transform: translateX(-22%) rotate(-3deg);
+      }
+
+      .gallery {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(150px, 1fr);
+        gap: 20px;
+        padding: 4px 4px 20px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: thin;
+      }
+      .gallery figure {
+        margin: 0;
+        scroll-snap-align: start;
+      }
+      .gallery .phone {
+        width: 100%;
+        padding: 7px;
+        border-radius: 36px;
+        box-shadow: 0 16px 40px rgb(15 23 42 / 14%);
+      }
+      .gallery .phone img {
+        border-radius: 30px;
+      }
+      .gallery figcaption {
+        margin-top: 14px;
+        color: #0f172a;
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .gallery figcaption span {
+        display: block;
+        margin-top: 4px;
+        color: #667085;
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 1.5;
+      }
+
+      .glance {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        align-items: center;
+        gap: 40px;
+        padding: clamp(24px, 5vw, 48px);
+        border-radius: 24px;
+        background:
+          radial-gradient(ellipse at 100% 0, rgb(32 138 239 / 35%), transparent 60%),
+          linear-gradient(160deg, #1e293b, #0b0f17);
+        color: #fff;
+      }
+      .glance h2 {
+        color: #fff;
+      }
+      .glance p {
+        margin: 0 0 12px;
+        color: #cbd5e1;
+        font-size: 16px;
+        line-height: 1.7;
+      }
+      .glance-shots {
+        display: grid;
+        gap: 16px;
+      }
+      .glance-shots img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 22px;
+        box-shadow: 0 20px 50px rgb(0 0 0 / 35%);
       }
 
       .section {
@@ -216,15 +237,9 @@
       }
       .privacy {
         padding: clamp(24px, 5vw, 48px);
+        border: 1px solid #dbeafe;
         border-radius: 24px;
-        background: #0f172a;
-        color: #fff;
-      }
-      .privacy h2 {
-        color: #fff;
-      }
-      .privacy > p {
-        color: #cbd5e1;
+        background: linear-gradient(160deg, #eff6ff, #fffefd 70%);
       }
       .privacy ul {
         display: grid;
@@ -236,7 +251,7 @@
       }
       .privacy li {
         padding-left: 26px;
-        color: #e2e8f0;
+        color: #475467;
         font-size: 14px;
         line-height: 1.6;
         background: no-repeat 0 3px / 16px
@@ -288,6 +303,21 @@
         .lead {
           font-size: 16px;
         }
+        .glance {
+          grid-template-columns: 1fr;
+        }
+        .hero-phones {
+          overflow-x: clip;
+        }
+        .hero-phones .phone {
+          width: 220px;
+        }
+        .hero-phones .phone.back {
+          width: 180px;
+        }
+        .gallery {
+          grid-auto-columns: 62%;
+        }
       }
     </style>
   </head>
@@ -300,6 +330,7 @@
         </a>
         <nav class="legal-nav" aria-label="Site">
           <a href="#features">Features</a>
+          <a href="#screens">Screens</a>
           <a href="support">Support</a>
           <a href="privacy-policy">Privacy Policy</a>
           <a href="terms-and-conditions">Terms</a>
@@ -321,32 +352,12 @@
             <span class="cta-note">Free to try with a built-in demo account. No AdMob account needed.</span>
           </div>
 
-          <div class="phone" aria-hidden="true">
-            <div class="phone-screen">
-              <div class="mock-title">Dashboard</div>
-              <div class="mock-pills">
-                <span class="on">Today</span><span>Yesterday</span><span>Last 7 days</span>
-              </div>
-              <div class="mock-card">
-                <div class="mock-label">Estimated earnings</div>
-                <div class="mock-value">$142.86</div>
-                <span class="delta">▲ +$22.20 · +18.4%</span>
-                <svg viewBox="0 0 200 60" preserveAspectRatio="none">
-                  <defs>
-                    <linearGradient id="g" x1="0" x2="0" y1="0" y2="1">
-                      <stop offset="0" stop-color="#208aef" stop-opacity=".25" />
-                      <stop offset="1" stop-color="#208aef" stop-opacity="0" />
-                    </linearGradient>
-                  </defs>
-                  <path d="M0 48 C25 40 35 44 55 34 S90 38 110 24 S150 30 170 14 S195 10 200 8 V60 H0Z" fill="url(#g)" />
-                  <path d="M0 48 C25 40 35 44 55 34 S90 38 110 24 S150 30 170 14 S195 10 200 8" fill="none" stroke="#208aef" stroke-width="2" />
-                </svg>
-              </div>
-              <div class="mock-card">
-                <div class="mock-row"><span>eCPM</span><b>$4.92</b></div>
-                <div class="mock-row"><span>Impressions</span><b>29,041</b></div>
-                <div class="mock-row"><span>Match rate</span><b>96.3%</b></div>
-              </div>
+          <div class="hero-phones">
+            <div class="phone">
+              <img src="assets/screens/dashboard2.jpg" width="600" height="1300" alt="AdGlance dashboard showing this month's earnings with an interactive eCPM chart" />
+            </div>
+            <div class="phone back" aria-hidden="true">
+              <img src="assets/screens/dashboard1.jpg" width="600" height="1300" alt="" />
             </div>
           </div>
         </section>
@@ -408,6 +419,54 @@
                 earnings, week-over-week change, eCPM and month-to-date total.
               </p>
             </article>
+          </div>
+        </section>
+
+        <section class="section" id="screens">
+          <h2>A closer look</h2>
+          <p>Designed for quick reading: big numbers, clear deltas, and every breakdown one tap away.</p>
+          <div class="gallery">
+            <figure>
+              <div class="phone"><img src="assets/screens/dashboard1.jpg" width="600" height="1300" loading="lazy" alt="Today's earnings with eCPM, impressions, clicks, CTR and match rate" /></div>
+              <figcaption>Today at a glance<span>Earnings, eCPM, CTR and match rate, compared with the same day last week.</span></figcaption>
+            </figure>
+            <figure>
+              <div class="phone"><img src="assets/screens/apps.jpg" width="600" height="1300" loading="lazy" alt="Apps list sorted by earnings with App Store icons" /></div>
+              <figcaption>All your apps<span>Search, sort and compare every app in your AdMob account.</span></figcaption>
+            </figure>
+            <figure>
+              <div class="phone"><img src="assets/screens/appsdetail.jpg" width="600" height="1300" loading="lazy" alt="App detail screen with a 30-day earnings chart and ad units" /></div>
+              <figcaption>App drill-down<span>Daily trend, ad units and countries for a single app.</span></figcaption>
+            </figure>
+            <figure>
+              <div class="phone"><img src="assets/screens/dashboardadunits.jpg" width="600" height="1300" loading="lazy" alt="Ad units ranked by earnings with format badges" /></div>
+              <figcaption>Top ad units<span>Spot your highest-earning formats instantly.</span></figcaption>
+            </figure>
+            <figure>
+              <div class="phone"><img src="assets/screens/dashboardcountries.jpg" width="600" height="1300" loading="lazy" alt="Countries ranked by eCPM and delivery health with match and show rates" /></div>
+              <figcaption>Countries &amp; delivery health<span>Best-performing regions, match rate and show rate.</span></figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="section" id="widgets">
+          <div class="glance">
+            <div>
+              <h2>Your numbers, without opening the app</h2>
+              <p>
+                Home Screen and Lock Screen widgets show today's earnings and a
+                7-day trend, refreshed in the background.
+              </p>
+              <p>
+                An optional evening summary lands between 9 and 10 PM with
+                today's total, week-over-week change, eCPM and month-to-date
+                earnings.
+              </p>
+            </div>
+            <div class="glance-shots">
+              <img src="assets/screens/widget.jpg" width="900" height="427" loading="lazy" alt="AdGlance medium widget with today's earnings and a 7-day bar chart" />
+              <img src="assets/screens/notif.jpg" width="900" height="229" loading="lazy" alt="Evening summary notification: Today you earned $0.19, up 17.1% vs last week" />
+            </div>
           </div>
         </section>
 
