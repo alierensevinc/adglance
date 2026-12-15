@@ -1,732 +1,172 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta
-      name="google-site-verification"
-      content="hfmfEJNtTqkc3hzSuAYmFNsaH7pBVC3RpgJwYBL9ooA"
-    />
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="AdGlance is a private, on-device AdMob revenue dashboard for iPhone, with Home Screen widgets and a daily evening summary."
-    />
-    <meta name="theme-color" content="#fffefd" />
-    <meta name="apple-itunes-app" content="app-id=6840993239" />
-    <title>AdGlance | Your AdMob revenue at a glance</title>
-    <link rel="icon" type="image/png" href="assets/icon.png" />
-    <link rel="stylesheet" href="assets/legal.css" />
-    <style>
-      .hero {
-        display: grid;
-        grid-template-columns: 1.1fr 0.9fr;
-        align-items: center;
-        gap: 48px;
-        padding-block: 72px 56px;
-      }
-      .eyebrow {
-        display: inline-block;
-        margin-bottom: 18px;
-        padding: 6px 12px;
-        border-radius: 999px;
-        background: #eff6ff;
-        color: #208aef;
-        font-size: 13px;
-        font-weight: 500;
-      }
-      .hero h1 {
-        margin: 0 0 18px;
-        font-size: clamp(36px, 6vw, 56px);
-        font-weight: 700;
-        letter-spacing: -1.6px;
-        line-height: 1.08;
-      }
-      .hero h1 span {
-        color: #208aef;
-      }
-      .lead {
-        margin: 0 0 28px;
-        color: #475467;
-        font-size: 18px;
-        line-height: 1.65;
-      }
-      .cta {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 14px 22px;
-        border-radius: 999px;
-        background: #0f172a;
-        color: #fff;
-        font-weight: 600;
-        text-decoration: none;
-      }
-      .cta-note {
-        display: block;
-        margin-top: 12px;
-        color: #667085;
-        font-size: 13px;
-      }
 
-      .phone {
-        width: min(100%, 280px);
-        padding: 9px;
-        border-radius: 46px;
-        background: #0f172a;
-        box-shadow:
-          0 0 0 1px #334155 inset,
-          0 30px 70px rgb(15 23 42 / 20%);
-      }
-      .phone img {
-        display: block;
-        width: 100%;
-        height: auto;
-        aspect-ratio: 1179 / 2556;
-        border-radius: 38px;
-        background: #f6f7f9;
-      }
-      .hero-phones {
-        position: relative;
-        display: flex;
-        justify-content: center;
-        padding-block: 8px 24px;
-      }
-      .hero-phones .phone:first-child {
-        position: relative;
-        z-index: 1;
-      }
-      .hero-phones .phone.back {
-        position: absolute;
-        top: 48px;
-        left: 50%;
-        width: min(80%, 240px);
-        transform: translateX(-8%) rotate(7deg);
-        opacity: 0.95;
-      }
-      .hero-phones .phone:first-child {
-        transform: translateX(-22%) rotate(-3deg);
-      }
-
-      .gallery {
-        display: grid;
-        grid-auto-flow: column;
-        grid-auto-columns: minmax(150px, 1fr);
-        gap: 20px;
-        padding: 4px 4px 20px;
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        scrollbar-width: thin;
-      }
-      .gallery figure {
-        margin: 0;
-        scroll-snap-align: start;
-      }
-      .gallery .phone {
-        width: 100%;
-        padding: 7px;
-        border-radius: 36px;
-        box-shadow: 0 16px 40px rgb(15 23 42 / 14%);
-      }
-      .gallery .phone img {
-        border-radius: 30px;
-      }
-      .gallery figcaption {
-        margin-top: 14px;
-        color: #0f172a;
-        font-size: 15px;
-        font-weight: 600;
-      }
-      .gallery figcaption span {
-        display: block;
-        margin-top: 4px;
-        color: #667085;
-        font-size: 13px;
-        font-weight: 400;
-        line-height: 1.5;
-      }
-
-      .glance {
-        display: grid;
-        grid-template-columns: 0.9fr 1.1fr;
-        align-items: center;
-        gap: 40px;
-        padding: clamp(24px, 5vw, 48px);
-        border-radius: 24px;
-        background:
-          radial-gradient(
-            ellipse at 100% 0,
-            rgb(32 138 239 / 35%),
-            transparent 60%
-          ),
-          linear-gradient(160deg, #1e293b, #0b0f17);
-        color: #fff;
-      }
-      .glance h2 {
-        color: #fff;
-      }
-      .glance p {
-        margin: 0 0 12px;
-        color: #cbd5e1;
-        font-size: 16px;
-        line-height: 1.7;
-      }
-      .glance-shots {
-        display: grid;
-        gap: 16px;
-      }
-      .glance-shots img {
-        display: block;
-        width: 100%;
-        height: auto;
-        border-radius: 22px;
-        box-shadow: 0 20px 50px rgb(0 0 0 / 35%);
-      }
-
-      .section {
-        padding-block: 56px;
-        border-top: 1px solid #e4e7ec;
-      }
-      .section h2 {
-        margin: 0 0 12px;
-        font-size: clamp(26px, 4vw, 34px);
-        font-weight: 700;
-        letter-spacing: -0.8px;
-      }
-      .section > p {
-        max-width: 620px;
-        margin: 0 0 32px;
-        color: #475467;
-        font-size: 16px;
-        line-height: 1.7;
-      }
-      .grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-        gap: 16px;
-      }
-      .card {
-        padding: 24px;
-        border: 1px solid #e4e7ec;
-        border-radius: 20px;
-        background: #fff;
-      }
-      .card .icon {
-        display: grid;
-        width: 40px;
-        height: 40px;
-        place-items: center;
-        margin-bottom: 16px;
-        border-radius: 12px;
-        background: #eff6ff;
-        color: #208aef;
-      }
-      .card .icon svg {
-        width: 20px;
-        height: 20px;
-      }
-      .card:nth-child(3n + 2) .icon {
-        background: #fef6e4;
-        color: #d4900f;
-      }
-      .card:nth-child(3n) .icon {
-        background: #fff0ef;
-        color: #ff5a4f;
-      }
-      .card h3 {
-        margin: 0 0 8px;
-        font-size: 17px;
-        font-weight: 600;
-      }
-      .card p {
-        margin: 0;
-        color: #475467;
-        font-size: 14px;
-        line-height: 1.65;
-      }
-      .privacy {
-        padding: clamp(24px, 5vw, 48px);
-        border: 1px solid #dbeafe;
-        border-radius: 24px;
-        background: linear-gradient(160deg, #eff6ff, #fffefd 70%);
-      }
-      .privacy ul {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: 12px 24px;
-        margin: 0;
-        padding: 0;
-        list-style: none;
-      }
-      .privacy li {
-        padding-left: 26px;
-        color: #475467;
-        font-size: 14px;
-        line-height: 1.6;
-        background: no-repeat 0 3px / 16px
-          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3 3 7-7' fill='none' stroke='%2316a34a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-      }
-      .steps {
-        counter-reset: step;
-      }
-      .steps .card {
-        counter-increment: step;
-      }
-      .steps .card::before {
-        content: counter(step);
-        display: grid;
-        width: 32px;
-        height: 32px;
-        place-items: center;
-        margin-bottom: 14px;
-        border-radius: 999px;
-        background: #208aef;
-        color: #fff;
-        font-weight: 600;
-      }
-      .site-footer {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        gap: 12px;
-        padding-block: 32px;
-        border-top: 1px solid #e4e7ec;
-        color: #667085;
-        font-size: 13px;
-      }
-      .site-footer a {
-        color: #475467;
-        text-decoration: none;
-      }
-      .site-footer nav {
-        display: flex;
-        gap: 16px;
-      }
-
-      @media (max-width: 760px) {
-        .hero {
-          grid-template-columns: 1fr;
-          padding-block: 40px;
-          text-align: center;
-        }
-        .lead {
-          font-size: 16px;
-        }
-        .glance {
-          grid-template-columns: 1fr;
-        }
-        .hero-phones {
-          overflow-x: clip;
-        }
-        .hero-phones .phone {
-          width: 220px;
-        }
-        .hero-phones .phone.back {
-          width: 180px;
-        }
-        .gallery {
-          grid-auto-columns: 62%;
-        }
-      }
-    </style>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AdGlance - AdMob Revenue Tracker for iPhone</title>
+    <meta name="description" content="A clean, fast dashboard for Google AdMob publishers. See earnings, eCPM and impressions by app, ad unit and country, with Home and Lock Screen widgets.">
+    <meta name="theme-color" content="#FFFEFD">
+    <link rel="icon" type="image/png" href="assets/icon.png">
     <link rel="apple-touch-icon" href="assets/icon.png">
     <link rel="canonical" href="https://alierensevinc.github.io/adglance/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="AdGlance | Your AdMob revenue at a glance">
-    <meta property="og:description" content="AdGlance is a private, on-device AdMob revenue dashboard for iPhone, with Home Screen widgets and a daily evening summary.">
+    <meta property="og:title" content="AdGlance - AdMob Revenue Tracker for iPhone">
+    <meta property="og:description" content="A clean, fast dashboard for Google AdMob publishers. See earnings, eCPM and impressions by app, ad unit and country, with Home and Lock Screen widgets.">
     <meta property="og:image" content="https://alierensevinc.github.io/adglance/assets/icon.png">
     <meta property="og:url" content="https://alierensevinc.github.io/adglance/">
     <meta name="twitter:card" content="summary">
-  </head>
-  <body>
-    <div class="legal-page">
-      <header class="legal-header">
-        <a class="legal-brand" href="./" aria-label="AdGlance home">
-          <img src="assets/icon.png" alt="" />
-          <span>AdGlance</span>
-        </a>
-        <nav class="legal-nav" aria-label="Site">
-          <a href="#features">Features</a>
-          <a href="#screens">Screens</a>
-          <a href="support.html">Support</a>
-          <a href="privacy-policy.html">Privacy Policy</a>
-          <a href="terms-and-conditions.html">Terms</a>
-        </nav>
-      </header>
+    <meta name="apple-itunes-app" content="app-id=6840993239">
+    <link rel="preload" href="assets/fonts/Montserrat-Bold.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="stylesheet" href="styles.css">
+</head>
 
-      <main>
+<body>
+
+    <header class="nav">
+        <div class="wrap">
+            <a href="#" class="brand"><img src="assets/icon.png" alt="">AdGlance</a>
+            <nav class="nav-links" aria-label="Main">
+                <a href="#features">Features</a>
+                <a href="#screenshots">Screenshots</a>
+                <a class="btn" href="https://apps.apple.com/app/id6840993239">Download</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
         <section class="hero">
-          <div>
-            <span class="eyebrow">For iPhone · iOS 18+</span>
-            <h1>Your AdMob revenue, <span>at a glance.</span></h1>
-            <p class="lead">
-              AdGlance is a clean, fast dashboard for Google AdMob publishers.
-              See today's earnings, eCPM and impressions, compare against last
-              week, and drill into every app, ad unit and country, right from
-              your iPhone, Home Screen and Lock Screen.
-            </p>
-            <a
-              class="cta"
-              href="https://apps.apple.com/us/app/admob-tracker-adglance/id6840993239"
-              >Download on the App Store</a
-            >
-            <span class="cta-note"
-              >Free to try with a built-in demo account. No AdMob account
-              needed.</span
-            >
-          </div>
-
-          <div class="hero-phones">
-            <div class="phone">
-              <img
-                src="assets/screens/dashboard2.jpg"
-                width="600"
-                height="1300"
-                alt="AdGlance dashboard showing this month's earnings with an interactive eCPM chart"
-              />
+            <div class="wrap">
+                <div>
+                    <span class="eyebrow">For iPhone · iOS 18+</span>
+                    <h1>Your AdMob revenue, <span>at a glance.</span></h1>
+                    <p class="lead">AdGlance is a clean, fast dashboard for Google AdMob publishers. See today's earnings, eCPM and impressions, compare against last week, and drill into every app, ad unit and country, right from your iPhone, Home Screen and Lock Screen.</p>
+                    <div class="store-row">
+                        <a class="store-badge" href="https://apps.apple.com/app/id6840993239">
+                            <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg"
+                                alt="Download on the App Store" width="162" height="54">
+                        </a>
+                        <div class="store-meta">
+                            <span>Free demo account</span>
+                            <span>Read-only AdMob access</span>
+                            <span>Home &amp; Lock Screen widgets</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-phones" aria-hidden="true">
+                    <div class="phone back"><img src="assets/screen-2.png" alt=""></div>
+                    <div class="phone front"><img src="assets/screen-1.png" alt=""></div>
+                </div>
             </div>
-            <div class="phone back" aria-hidden="true">
-              <img
-                src="assets/screens/dashboard1.jpg"
-                width="600"
-                height="1300"
-                alt=""
-              />
-            </div>
-          </div>
         </section>
 
-        <section class="section" id="features">
-          <h2>Everything you check every morning, in one place</h2>
-          <p>
-            Built for indie developers and studios who want their numbers fast
-            and readable, without opening a desktop browser.
-          </p>
-          <div class="grid">
-            <article class="card">
-              <div class="icon">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M3 17l6-6 4 4 8-8" />
-                  <path d="M14 7h7v7" />
-                </svg>
-              </div>
-              <h3>Adaptive dashboard</h3>
-              <p>
-                Switch between Today, Yesterday, Last 7 and 30 days, This month
-                and Last month. Single days show a detailed KPI list; longer
-                periods become an interactive chart you can scrub with haptic
-                feedback.
-              </p>
-            </article>
-            <article class="card">
-              <div class="icon">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M7 7h10M7 7l-3 7h6zM17 7l-3 7h6zM12 4v16M8 20h8" />
-                </svg>
-              </div>
-              <h3>Meaningful comparisons</h3>
-              <p>
-                Every day is compared with the same day last week, in both
-                amount and percentage, so weekday patterns never fool you.
-              </p>
-            </article>
-            <article class="card">
-              <div class="icon">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <circle cx="12" cy="12" r="9" />
-                  <path
-                    d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"
-                  />
-                </svg>
-              </div>
-              <h3>Apps, ad units &amp; countries</h3>
-              <p>
-                Breakdown cards with App Store icons, ad format badges and
-                country flags. Sort by earnings, impressions, eCPM and more.
-              </p>
-            </article>
-            <article class="card">
-              <div class="icon">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <circle cx="11" cy="11" r="7" />
-                  <path d="M21 21l-5-5" />
-                </svg>
-              </div>
-              <h3>App drill-down</h3>
-              <p>
-                Tap any app to see its own trend chart, ad units and top
-                countries, plus a copyable App ID.
-              </p>
-            </article>
-            <article class="card">
-              <div class="icon">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <rect x="6" y="2" width="12" height="20" rx="3" />
-                  <path d="M11 18h2" />
-                </svg>
-              </div>
-              <h3>Home &amp; Lock Screen widgets</h3>
-              <p>
-                Small and medium widgets (with a 7-day bar chart) and a Lock
-                Screen widget, refreshed in the background.
-              </p>
-            </article>
-            <article class="card">
-              <div class="icon">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" />
-                </svg>
-              </div>
-              <h3>Evening summary</h3>
-              <p>
-                An optional daily notification between 9 and 10 PM with today's
-                earnings, week-over-week change, eCPM and month-to-date total.
-              </p>
-            </article>
-          </div>
-        </section>
+        <section id="features" class="section">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2>Everything you check every morning, in one place</h2>
+                    <p>Built for indie developers and studios who want their numbers fast and readable, without opening a desktop browser.</p>
+                </div>
 
-        <section class="section" id="screens">
-          <h2>A closer look</h2>
-          <p>
-            Designed for quick reading: big numbers, clear deltas, and every
-            breakdown one tap away.
-          </p>
-          <div class="gallery">
-            <figure>
-              <div class="phone">
-                <img
-                  src="assets/screens/dashboard1.jpg"
-                  width="600"
-                  height="1300"
-                  loading="lazy"
-                  alt="Today's earnings with eCPM, impressions, clicks, CTR and match rate"
-                />
-              </div>
-              <figcaption>
-                Today at a glance<span
-                  >Earnings, eCPM, CTR and match rate, compared with the same
-                  day last week.</span
-                >
-              </figcaption>
-            </figure>
-            <figure>
-              <div class="phone">
-                <img
-                  src="assets/screens/apps.jpg"
-                  width="600"
-                  height="1300"
-                  loading="lazy"
-                  alt="Apps list sorted by earnings with App Store icons"
-                />
-              </div>
-              <figcaption>
-                All your apps<span
-                  >Search, sort and compare every app in your AdMob
-                  account.</span
-                >
-              </figcaption>
-            </figure>
-            <figure>
-              <div class="phone">
-                <img
-                  src="assets/screens/appsdetail.jpg"
-                  width="600"
-                  height="1300"
-                  loading="lazy"
-                  alt="App detail screen with a 30-day earnings chart and ad units"
-                />
-              </div>
-              <figcaption>
-                App drill-down<span
-                  >Daily trend, ad units and countries for a single app.</span
-                >
-              </figcaption>
-            </figure>
-            <figure>
-              <div class="phone">
-                <img
-                  src="assets/screens/dashboardadunits.jpg"
-                  width="600"
-                  height="1300"
-                  loading="lazy"
-                  alt="Ad units ranked by earnings with format badges"
-                />
-              </div>
-              <figcaption>
-                Top ad units<span
-                  >Spot your highest-earning formats instantly.</span
-                >
-              </figcaption>
-            </figure>
-            <figure>
-              <div class="phone">
-                <img
-                  src="assets/screens/dashboardcountries.jpg"
-                  width="600"
-                  height="1300"
-                  loading="lazy"
-                  alt="Countries ranked by eCPM and delivery health with match and show rates"
-                />
-              </div>
-              <figcaption>
-                Countries &amp; delivery health<span
-                  >Best-performing regions, match rate and show rate.</span
-                >
-              </figcaption>
-            </figure>
-          </div>
-        </section>
+                <div class="features">
+                    <article class="feature">
+                        <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15v2M11 11v6M15 7v10M19 12v5"/></svg></div>
+                        <h3>Adaptive dashboard</h3>
+                        <p>Today, Yesterday, Last 7 and 30 days, This month and Last month. Longer periods become an interactive chart you can scrub with haptic feedback.</p>
+                    </article>
+                    <article class="feature">
+                        <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg></div>
+                        <h3>Meaningful comparisons</h3>
+                        <p>Every day is compared with the same day last week, in both amount and percentage, so weekday patterns never fool you.</p>
+                    </article>
+                    <article class="feature">
+                        <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+                        <h3>Apps, ad units &amp; countries</h3>
+                        <p>Breakdown cards with App Store icons, ad format badges and country flags. Sort by earnings, impressions, eCPM and more.</p>
+                    </article>
+                    <article class="feature">
+                        <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div>
+                        <h3>App drill-down</h3>
+                        <p>Tap any app to see its own trend chart, ad units and top countries, plus a copyable App ID.</p>
+                    </article>
+                    <article class="feature">
+                        <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+                        <h3>Home &amp; Lock Screen widgets</h3>
+                        <p>Small and medium widgets with a 7-day bar chart and a Lock Screen widget, refreshed in the background.</p>
+                    </article>
+                    <article class="feature">
+                        <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div>
+                        <h3>Evening summary</h3>
+                        <p>An optional daily notification between 9 and 10 PM with today's earnings, week-over-week change, eCPM and month-to-date total.</p>
+                    </article>
+                </div>
 
-        <section class="section" id="widgets">
-          <div class="glance">
-            <div>
-              <h2>Your numbers, without opening the app</h2>
-              <p>
-                Home Screen and Lock Screen widgets show today's earnings and a
-                7-day trend, refreshed in the background.
-              </p>
-              <p>
-                An optional evening summary lands between 9 and 10 PM with
-                today's total, week-over-week change, eCPM and month-to-date
-                earnings.
-              </p>
             </div>
-            <div class="glance-shots">
-              <img
-                src="assets/screens/widget.jpg"
-                width="900"
-                height="427"
-                loading="lazy"
-                alt="AdGlance medium widget with today's earnings and a 7-day bar chart"
-              />
-              <img
-                src="assets/screens/notif.jpg"
-                width="900"
-                height="229"
-                loading="lazy"
-                alt="Evening summary notification: Today you earned $0.19, up 17.1% vs last week"
-              />
-            </div>
-          </div>
         </section>
 
-        <section class="section" id="privacy">
-          <div class="privacy">
-            <h2>Private by design</h2>
-            <p>
-              AdGlance talks directly to the official Google AdMob API from your
-              iPhone. There is no AdGlance server in the middle, so your revenue
-              data never leaves your device.
-            </p>
-            <ul>
-              <li>
-                Read-only Google sign-in. AdGlance can never change your AdMob
-                account.
-              </li>
-              <li>
-                Tokens stored in the iOS Keychain; reports cached locally only.
-              </li>
-              <li>
-                Privacy mask hides amounts with one tap, for screen sharing or
-                public places.
-              </li>
-              <li>
-                App switcher blur keeps your numbers hidden when the app is in
-                the background.
-              </li>
-              <li>
-                Sign out anytime to revoke access and erase all cached data.
-              </li>
-              <li>
-                Display in USD, EUR, TRY or GBP, with light and dark appearance.
-              </li>
-            </ul>
-          </div>
+        <section id="screenshots" class="section gallery-section">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2>A closer look</h2>
+                    <p>Big numbers, clear deltas, and every breakdown one tap away.</p>
+                </div>
+            </div>
+            <div class="gallery">
+                <figure>
+                    <div class="phone"><img src="assets/screen-1.png" alt="Dashboard with today's earnings, eCPM and comparison with last week" loading="lazy"></div>
+                    <figcaption>Today at a glance<small>Compared with the same day last week</small></figcaption>
+                </figure>
+                <figure>
+                    <div class="phone"><img src="assets/screen-2.png" alt="List of all apps with earnings" loading="lazy"></div>
+                    <figcaption>All your apps<small>Search, sort and compare</small></figcaption>
+                </figure>
+                <figure>
+                    <div class="phone"><img src="assets/screen-3.png" alt="Single app detail with trend chart and ad units" loading="lazy"></div>
+                    <figcaption>App drill-down<small>Trend, ad units and countries</small></figcaption>
+                </figure>
+                <figure>
+                    <div class="phone"><img src="assets/screen-4.png" alt="Earnings by country with flags" loading="lazy"></div>
+                    <figcaption>Countries<small>See where revenue comes from</small></figcaption>
+                </figure>
+                <figure>
+                    <div class="phone"><img src="assets/screen-5.png" alt="Home Screen widget with earnings and 7-day chart" loading="lazy"></div>
+                    <figcaption>Widgets<small>Your numbers on the Home Screen</small></figcaption>
+                </figure>
+                <figure>
+                    <div class="phone"><img src="assets/screen-6.png" alt="Evening summary notification on the Lock Screen" loading="lazy"></div>
+                    <figcaption>Evening summary<small>A daily recap between 9 and 10 PM</small></figcaption>
+                </figure>
+            </div>
         </section>
 
         <section class="section">
-          <h2>Up and running in a minute</h2>
-          <p>No setup, no spreadsheets, no web dashboards.</p>
-          <div class="grid steps">
-            <article class="card">
-              <h3>Sign in with Google</h3>
-              <p>
-                Use the Google account linked to your AdMob publisher account.
-              </p>
-            </article>
-            <article class="card">
-              <h3>See your numbers</h3>
-              <p>
-                Your dashboard loads instantly with all periods, apps and
-                countries.
-              </p>
-            </article>
-            <article class="card">
-              <h3>Add a widget</h3>
-              <p>Keep today's revenue on your Home Screen and Lock Screen.</p>
-            </article>
-          </div>
+            <div class="wrap">
+                <div class="cta">
+                    <img class="app-icon" src="assets/icon.png" alt="AdGlance app icon">
+                    <h2>See your AdMob numbers in seconds</h2>
+                    <p>Free to try with a built-in demo account. No AdMob account needed.</p>
+                    <a class="store-badge" href="https://apps.apple.com/app/id6840993239">
+                        <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg"
+                            alt="Download on the App Store" width="162" height="54">
+                    </a>
+                </div>
+            </div>
         </section>
-      </main>
+    </main>
 
-      <footer class="site-footer">
-        <span
-          ><a
-            href="https://apps.apple.com/us/app/admob-tracker-adglance/id6840993239"
-            >App Store</a
-          >
-          · © 2026 AdGlance. Not affiliated with or endorsed by Google. AdMob is
-          a trademark of Google LLC.</span
-        >
-        <nav aria-label="Legal">
-          <a href="privacy-policy.html">Privacy Policy</a>
-          <a href="terms-and-conditions.html">Terms</a>
-          <a href="support.html">Support</a>
-          <a href="mailto:sevinc.aeren@gmail.com">Contact</a>
-        </nav>
-      </footer>
-    </div>
-  </body>
+    <footer class="footer">
+        <div class="wrap">
+            <a href="#" class="brand"><img src="assets/icon.png" alt="">AdGlance</a>
+            <nav aria-label="Footer">
+                <a href="https://apps.apple.com/app/id6840993239">App Store</a>
+                <a href="privacy-policy.html">Privacy Policy</a>
+                <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
+                <a href="support.html">Support</a>
+                <a href="mailto:sevinc.aeren@gmail.com">Contact</a>
+            </nav>
+            <span>&copy; 2026 Ali Eren Sevinç</span>
+        </div>
+    </footer>
+
+</body>
+
 </html>

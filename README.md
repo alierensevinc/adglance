@@ -1,29 +1,30 @@
-# 📊 AdGlance — Your AdMob Revenue at a Glance
+# AdGlance - AdMob Revenue Tracker
 
-![AdGlance](assets/icons/icon-256.png)
+![AdGlance](assets/icon.png)
 
-> **Everything you check every morning, in one place.**
+> **Your AdMob revenue, at a glance: earnings, eCPM and impressions for every app, ad unit and country, right on your iPhone.**
 
-[![Download on the App Store](https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg)](https://apps.apple.com/us/app/admob-tracker-adglance/id6840993239)
+[![Download on the App Store](https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg)](https://apps.apple.com/app/id6840993239)
 
-## ✨ Key Features
+## Key Features
 
-- **Adaptive Dashboard**: Today, yesterday and custom ranges with meaningful comparisons.
-- **Apps, Ad Units & Countries**: Drill down into every app and ad unit.
-- **Home & Lock Screen Widgets**: Your numbers without opening the app.
-- **Evening Summary**: A daily recap notification.
-- **Private by Design**: Sign in with Google; data stays between you and AdMob.
+- **Adaptive dashboard**: Today, Yesterday, Last 7 and 30 days, This month and Last month. Longer periods become an interactive chart you can scrub with haptic feedback.
+- **Meaningful comparisons**: Every day is compared with the same day last week, in both amount and percentage, so weekday patterns never fool you.
+- **Apps, ad units & countries**: Breakdown cards with App Store icons, ad format badges and country flags. Sort by earnings, impressions, eCPM and more.
+- **App drill-down**: Tap any app to see its own trend chart, ad units and top countries, plus a copyable App ID.
+- **Home & Lock Screen widgets**: Small and medium widgets with a 7-day bar chart and a Lock Screen widget, refreshed in the background.
+- **Evening summary**: An optional daily notification between 9 and 10 PM with today's earnings, week-over-week change, eCPM and month-to-date total.
 
-## 📱 Screenshots
+## Screenshots
 
 <p align="center">
-  <img src="assets/screens/dashboard1.jpg" alt="Dashboard" width="23%">
-  <img src="assets/screens/apps.jpg" alt="Apps" width="23%">
-  <img src="assets/screens/dashboardcountries.jpg" alt="Countries" width="23%">
-  <img src="assets/screens/widget.jpg" alt="Widget" width="23%">
+  <img src="assets/screen-1.png" alt="Dashboard with today's earnings, eCPM and comparison with last week" width="23%">
+  <img src="assets/screen-2.png" alt="List of all apps with earnings" width="23%">
+  <img src="assets/screen-3.png" alt="Single app detail with trend chart and ad units" width="23%">
+  <img src="assets/screen-4.png" alt="Earnings by country with flags" width="23%">
 </p>
 
-## ⚖️ Legal & Support
+## Legal & Support
 
 - [Landing Page](index.html)
 - [Privacy Policy](privacy-policy.html)
